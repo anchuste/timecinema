@@ -1,0 +1,11 @@
+# docker compose up                          -> http://localhost:8080
+# docker compose run --rm fila8 npm test     -> pruebas
+# docker compose run --rm fila8 npm run revisar
+services:
+  fila8:
+    build: .
+    volumes:
+      - .:/app # los cambios se ven al recargar, sin reconstruir
+    ports:
+      - "${PUERTO:-8080}:8080"
+    init: true # para que Ctrl+C pare al momento

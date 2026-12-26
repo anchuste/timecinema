@@ -1,0 +1,6 @@
+.git
+openspec
+.claude
+.agents
+node_modules
+.env*

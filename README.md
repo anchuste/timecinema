@@ -10,6 +10,21 @@ No necesita instalar nada ni tiene paso de compilación. Con Node 22:
 
 (Abrir `index.html` con doble clic no funciona: el navegador no deja leer la hoja de pelis sin servidor.)
 
+### Con Docker
+
+Si no tienes Node 22, con Docker Desktop abierto:
+
+    docker compose up                                # http://localhost:8080 (Ctrl+C para parar)
+    docker compose run --rm fila8 npm test           # pruebas
+    docker compose run --rm fila8 npm run revisar    # revisar la hoja de pelis
+
+Los cambios en el código y en la hoja se ven al recargar el navegador, sin reconstruir nada. Si el 8080 está ocupado, se cambia el puerto con `PUERTO`:
+
+    PUERTO=3000 docker compose up                    # bash
+    $env:PUERTO=3000; docker compose up              # PowerShell
+
+Si Docker Desktop no está abierto, `docker compose` falla con un error de conexión ("failed to connect to the docker API").
+
 ## Qué tocar para cambiar cada cosa
 
 | Quiero cambiar | Archivo |
