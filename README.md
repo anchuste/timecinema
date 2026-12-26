@@ -1,0 +1,51 @@
+# Fila 8
+
+Juego de cine: lees las pistas de una peli y la colocas en una línea temporal. Un reto al día, igual para todos.
+
+No necesita instalar nada ni tiene paso de compilación. Con Node 22:
+
+    npm start          # http://localhost:8080
+    npm test           # reglas, retos y pistas
+    npm run revisar    # busca errores en la hoja de pelis
+
+(Abrir `index.html` con doble clic no funciona: el navegador no deja leer la hoja de pelis sin servidor.)
+
+## Qué tocar para cambiar cada cosa
+
+| Quiero cambiar | Archivo |
+|---|---|
+| Número de pelis, puntos, hora del reto, colores por década | `js/config.js` |
+| Activar, quitar o mover de nivel un tipo de pista | `tipos`, en `js/config.js` |
+| Pelis y pistas | `datos/pelis.csv` |
+| Cualquier frase que se lee | `js/textos.js` |
+| Colores generales y letra | principio de `css/base.css` |
+
+### Añadir una peli
+
+Una fila más en `datos/pelis.csv` (guardar como "CSV UTF-8", separado por punto y coma). Las casillas vacías se saltan. Hacen falta al menos dos pistas de nivel 1, una de nivel 2 y una de nivel 3. El año es el del estreno en su país. Después, `npm run revisar`.
+
+### Añadir un tipo de pista
+
+Una línea en `tipos` y una columna con el mismo nombre en el CSV. Nada más.
+
+## Cómo está organizado
+
+    datos/          la hoja de pelis
+    css/, fuentes/  aspecto (Bowlby One y Chivo, licencia OFL)
+    js/config.js    ajustes
+    js/textos.js    frases
+    js/juego/       reglas; no tocan la pantalla y se prueban solas
+    js/ui/          lo que se ve; no decide nada
+    js/util/        azar, fechas y guardado
+    js/main.js      une las piezas
+    pruebas/        npm test
+    herramientas/   servidor local y revisor de la hoja
+
+`js/juego/motor.js` recibe un estado y devuelve otro. Para jugar en salas, ese mismo archivo puede correr en el servidor.
+
+## Pendiente antes de publicarlo
+
+- Los retos se calculan en el navegador: al añadir pelis cambian los días futuros y el de hoy. Hay que generarlos antes y guardarlos por fecha.
+- Las respuestas viajan al navegador. Si hay clasificación, tiene que validar un servidor.
+- Repasar los datos de cada peli con una segunda fuente.
+- Comprobar el nombre en la OEPM y la EUIPO.

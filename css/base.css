@@ -1,0 +1,46 @@
+:root {
+  color-scheme: dark;
+  --sala: #4d0f22;
+  --sala-honda: #3a0918;
+  --papel: #ffd3d8;
+  --tinta: #2c0712;
+  --claro: #ffe9ea;
+  --rotulo: 'Bowlby One', Impact, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--sala);
+  color: var(--claro);
+  font: 16px/1.4 Chivo, system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 12px;
+  max-width: 1000px;
+  margin: auto;
+  padding: 4px 16px 2px;
+}
+h1 { font: 400 26px/1 var(--rotulo); }
+nav { grid-area: 1 / 2; }
+header p { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 15px; }
+nav button { background: none; border: 0; padding: 0 8px; text-decoration: underline; text-underline-offset: 3px; }
+nav button:last-of-type { margin-right: -8px; }
+
+main { max-width: 1000px; margin: auto; padding: 0 16px 48px; }
+
+@media (min-width: 680px) {
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; padding-top: 12px; }
+  h1 { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

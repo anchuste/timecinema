@@ -1,0 +1,70 @@
+/* Se queda fija arriba para no perder las pistas al bajar por la línea. */
+#carta { position: sticky; top: 0; z-index: 2; padding: 6px 0 10px; background: var(--sala); }
+
+.entrada {
+  --fondo: var(--papel);
+  --letra: var(--tinta);
+  display: grid;
+  grid-template-columns: 1fr 84px;
+  color: var(--letra);
+}
+.cuerpo, .talon { background: var(--fondo); }
+.cuerpo {
+  padding: 10px 12px 10px 18px;
+  /* mordiscos del borde izquierdo */
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 5px, #000 5.5px) 0 0 / 100% 16px;
+  mask: radial-gradient(circle at 0 50%, #0000 5px, #000 5.5px) 0 0 / 100% 16px;
+}
+.talon {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  border-left: 2px dashed var(--letra);
+  -webkit-mask: radial-gradient(circle at 100% 50%, #0000 5px, #000 5.5px) 0 0 / 100% 16px;
+  mask: radial-gradient(circle at 100% 50%, #0000 5px, #000 5.5px) 0 0 / 100% 16px;
+}
+.talon strong { font: 400 46px/1 var(--rotulo); }
+.talon span { font-size: 14px; }
+.orden, .nota { font-size: 14px; }
+.entrada dl { margin: 4px 0 8px; display: grid; gap: 4px; }
+.entrada dl div { line-height: 1.25; }
+.entrada dt, .entrada dd { display: inline; }
+.entrada dt { font-size: 13px; margin-right: 6px; }
+.entrada dd { font-size: 17px; font-weight: 800; }
+.entrada [data-tipo=emojis] dd { font-size: 28px; }
+.entrada h2 { font: 400 clamp(21px, 6vw, 30px)/1.1 var(--rotulo); margin: 6px 0 12px; overflow-wrap: break-word; }
+
+.suave, .fuerte { width: 100%; padding: 8px 12px; border: 2px solid currentColor; background: none; font-weight: 600; }
+.fuerte { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.suave + .suave, .fuerte + .suave { margin-top: 8px; }
+
+.nueva { animation: aparecer .3s ease-out; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } }
+
+/* Al descubrirla se corta el talón y coge el color de su década. */
+.descubierta .talon {
+  border-left: 0;
+  transform: translate(3px, 5px) rotate(4deg);
+  transform-origin: 0 100%;
+  animation: cortar .35s cubic-bezier(.3, 1.6, .6, 1);
+}
+.descubierta .talon strong { font-size: 23px; }
+@keyframes cortar { from { transform: none; } }
+
+.marcas { display: flex; gap: 5px; margin: 10px 0; }
+.marcas i { flex: 1; max-width: 26px; height: 26px; border: 2px solid var(--tinta); }
+.marcas .bien { background: var(--tinta); }
+.final .nota { margin-bottom: 10px; }
+#resultado { width: 100%; font: 16px/1.4 inherit; }
+
+@media (min-width: 680px) {
+  #carta { top: 12px; padding: 0; }
+  .entrada { grid-template-columns: 1fr 110px; }
+  .entrada dl { gap: 10px; margin: 10px 0 16px; }
+  .entrada dt { display: block; }
+  .entrada dd { font-size: 21px; }
+}
+@media (max-width: 679px) {
+  .final { margin-bottom: 8px; }
+  #carta:has(.final) { position: static; }
+}
