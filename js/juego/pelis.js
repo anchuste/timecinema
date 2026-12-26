@@ -18,14 +18,25 @@ export function leerCsv(texto, sep = ';') {
   return filas.filter((f) => f.some((x) => x.trim()));
 }
 
+// Lo contrario de leerCsv: comillas solo donde hacen falta.
+export function escribirCsv(filas, sep = ';') {
+  const celda = (x) => ([sep, '"', '\r', '\n'].some((c) => x.includes(c)) ? `"${x.replaceAll('"', '""')}"` : x);
+  return filas.map((f) => `${f.map((x) => celda(String(x ?? ''))).join(sep)}\n`).join('');
+}
+
+// Una fila de la hoja como { columna: texto }.
+export const registros = (cabecera, filas) =>
+  filas.map((fila) => Object.fromEntries(cabecera.map((c, i) => [c.trim(), (fila[i] ?? '').trim()])));
+
+export function aPeli(f, tipos) {
+  const pistas = {};
+  for (const tipo of Object.keys(tipos)) if (f[tipo]) pistas[tipo] = f[tipo];
+  return { id: f.id, titulo: f.titulo, anio: Number(f.anio), pistas };
+}
+
 export function leerPelis(texto, tipos) {
   const [cabecera, ...filas] = leerCsv(texto);
-  return filas.map((fila) => {
-    const f = Object.fromEntries(cabecera.map((c, i) => [c.trim(), (fila[i] ?? '').trim()]));
-    const pistas = {};
-    for (const tipo of Object.keys(tipos)) if (f[tipo]) pistas[tipo] = f[tipo];
-    return { id: f.id, titulo: f.titulo, anio: Number(f.anio), pistas };
-  });
+  return registros(cabecera, filas).map((f) => aPeli(f, tipos));
 }
 
 const llano = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

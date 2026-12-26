@@ -1,0 +1,46 @@
+/* Editor de pelis. Usa los colores y la letra de css/base.css. */
+header a { color: inherit; text-underline-offset: 3px; }
+
+.editor { display: grid; gap: 16px; }
+.aviso-retos { grid-column: 1 / -1; padding: 10px 12px; border-left: 4px solid var(--papel); background: var(--sala-honda); }
+
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+input, textarea {
+  width: 100%;
+  font: inherit;
+  padding: 8px 10px;
+  border: 2px solid var(--papel);
+  border-radius: 0;
+  background: var(--claro);
+  color: var(--tinta);
+}
+textarea { resize: vertical; }
+
+.suave, .fuerte { padding: 8px 14px; border: 2px solid var(--papel); background: none; font-weight: 600; }
+.fuerte { background: var(--papel); color: var(--tinta); }
+
+.lista { display: grid; gap: 8px; align-content: start; }
+.lista ul { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow-y: auto; border-top: 1px solid #ffd3d855; }
+.lista li button {
+  display: block; width: 100%; text-align: left;
+  padding: 8px 4px; border: 0; border-bottom: 1px solid #ffd3d855; background: none;
+}
+.lista li button b { display: inline-block; min-width: 3.2em; }
+.lista li button small { display: block; padding-left: 3.6em; opacity: .75; }
+.lista li button[aria-current] { background: var(--papel); color: var(--tinta); }
+.nota { font-size: 14px; }
+
+.ficha h2 { font: 400 24px/1.1 var(--rotulo); margin-bottom: 8px; }
+.ficha fieldset { border: 0; border-top: 1px solid #ffd3d855; padding: 12px 0 4px; margin: 0; display: grid; gap: 10px; }
+.ficha legend { font: 400 16px/1 var(--rotulo); padding-right: 8px; }
+.botones { display: flex; gap: 8px; margin-top: 12px; }
+.botones .suave { margin-left: auto; }
+
+.avisos:not(:empty) { margin-top: 12px; padding: 10px 12px; background: var(--papel); color: var(--tinta); }
+.avisos ul { margin: 0; padding-left: 1.2em; }
+.avisos button { margin-top: 8px; border-color: var(--tinta); }
+.hecho:not(:empty) { margin-top: 8px; font-weight: 600; }
+
+@media (min-width: 680px) {
+  .editor { grid-template-columns: minmax(240px, 1fr) 2fr; gap: 28px; }
+}

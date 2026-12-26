@@ -6,6 +6,8 @@ services:
     build: .
     volumes:
       - .:/app # los cambios se ven al recargar, sin reconstruir
+    environment:
+      HOST: 0.0.0.0 # dentro del contenedor hay que escuchar en todo para que llegue el puerto
     ports:
-      - "${PUERTO:-8080}:8080"
+      - "127.0.0.1:${PUERTO:-8080}:8080" # pero fuera, solo desde esta máquina (el editor escribe en la hoja)
     init: true # para que Ctrl+C pare al momento
